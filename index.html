@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>| 轉運解惑・天選新局道教能量管理 |</title>
+    <style>
+        :root {
+            --primary-bg: #020617;
+            --accent-gold: #fbbf24;
+            --dao-red: #991b1b;
+            --text-light: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(251, 191, 36, 0.25);
+        }
+        body {
+            margin: 0; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background: var(--primary-bg); color: var(--text-light);
+            line-height: 1.8; overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at center, rgba(153, 27, 27, 0.08) 0%, transparent 70%),
+                linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.9)), 
+                url('./image_bcba2f.png') no-repeat center center;
+            background-size: cover; background-attachment: fixed; z-index: -1;
+        }
+
+        body { background: transparent !important; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+        
+        header {
+            height: 75vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .hero-tag { 
+            border: 1px solid var(--dao-red); padding: 5px 25px; border-radius: 4px; 
+            font-size: 0.9rem; color: var(--accent-gold); margin-bottom: 25px; 
+            letter-spacing: 4px; background: rgba(153, 27, 27, 0.1);
+            box-shadow: 0 0 15px rgba(153, 27, 27, 0.3);
+        }
+        h1 { font-size: clamp(2.5rem, 7vw, 4rem); color: var(--accent-gold); margin: 0; text-shadow: 0 0 30px rgba(251,191,36,0.4); font-weight: 900; }
+        .hero-desc { max-width: 950px; font-size: 1.25rem; opacity: 0.8; margin-top: 25px; white-space: nowrap; }
+
+        .section { padding: 50px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 10px; position: relative; display: inline-block; }
+        .section-title h2::after { content: ""; position: absolute; bottom: -8px; left: 10%; width: 80%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); }
+
+        /* 🔮 強化版：互動抽籤區塊 */
+        .oracle-card {
+            max-width: 950px; /* 加大寬度 */
+            margin: 20px auto; 
+            background: radial-gradient(circle at top, #1e1b4b, #020617);
+            padding: 80px 40px; /* 增加內距，讓空間更深邃 */
+            border-radius: 16px; border: 2px solid var(--accent-gold); 
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 0 60px rgba(251, 191, 36, 0.2);
+        }
+
+        /* 🔴 強化版：後天八卦圖騰 */
+        .bagua-bg {
+            position: absolute; top: 50%; left: 50%; 
+            width: 700px; height: 700px; /* 大幅增加尺寸 */
+            transform: translate(-50%, -50%); 
+            opacity: 0.08; /* 稍微提升亮度讓細節更明顯 */
+            pointer-events: none;
+            animation: rotateBagua 80s linear infinite; /* 放慢旋轉，顯得更穩重 */
+            z-index: 0;
+        }
+        @keyframes rotateBagua { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .oracle-content { position: relative; z-index: 1; }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--accent-gold), #b45309); color: #000; padding: 18px 60px;
+            border-radius: 4px; font-weight: bold; font-size: 1.2rem; cursor: pointer;
+            border: none; transition: 0.4s; display: inline-block; text-decoration: none; 
+            margin-top: 30px; letter-spacing: 3px;
+        }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(251,191,36,0.5); }
+
+        #result-display { display: none; margin-top: 35px; padding-top: 35px; border-top: 1px dashed var(--accent-gold); }
+
+        /* 🔴 讓道教元素項目完全置中 */
+        .dao-list { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            border-top: 1px solid var(--dao-red); 
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* 確保子項目在容器內置中 */
+        }
+
+        .dao-item { 
+            display: flex; 
+            flex-direction: column; /* 改為垂直排列 */
+            align-items: center;     /* 水平置中內容 */
+            text-align: center;      /* 文字置中 */
+            padding: 30px 20px; 
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1); 
+            transition: background 0.3s;
+            width: 100%;             /* 確保寬度一致 */
+        }
+
+        .dao-num { 
+            flex: 0 0 auto; 
+            color: var(--accent-gold); 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            letter-spacing: 2px; 
+            border-right: none;      /* 拿掉原本的右邊線 */
+            border-bottom: 2px solid var(--dao-red); /* 改為底線裝飾 */
+            margin-right: 0;         /* 取消右間距 */
+            margin-bottom: 15px;     /* 增加下方間距 */
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+
+        .dao-body h4 { 
+            margin: 0 0 10px 0; 
+            font-size: 1.3rem; 
+            color: var(--accent-gold); 
+        }
+
+        .dao-body p { 
+            margin: 0 auto; 
+            max-width: 650px;       /* 限制內文寬度，閱讀更舒適 */
+            opacity: 0.8; 
+            font-size: 1rem; 
+            text-align: center;      /* 內文文字置中 */
+        }
+        .comparison-table { width: 100%; border-collapse: collapse; background: rgba(0,0,0,0.3); border: 1px solid var(--dao-red); border-radius: 12px; overflow: hidden; }
+        .comparison-table th { background: var(--dao-red); color: white; padding: 15px; }
+        .comparison-table td { padding: 12px; text-align: center; border: 1px solid var(--card-border); }
+
+        footer { text-align: center; padding: 40px; background: #000; font-size: 0.85rem; border-top: 1px solid var(--dao-red); }
+        .shaking { animation: shake 0.2s infinite; }
+        @keyframes shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(1deg); } 75% { transform: rotate(-1deg); } }
+
+        @media (max-width: 768px) { 
+            .hero-desc { font-size: 0.9rem; white-space: normal; } 
+            header { height: auto; padding: 60px 0; }
+            .bagua-bg { width: 450px; height: 450px; } /* 手機版適度縮小以免溢出太誇張 */
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+
+<header>
+    <div class="hero-tag">敕令・天選之道・能量化解系統</div>
+    <h1>轉運解惑 ✨<br>開創天選新局</h1>
+    <p class="hero-desc">乾坤流轉，命由心造。結合道教萬年智慧與能量管理，化解人生卡關，重整磁場主導權。</p>
+    <a href="#oracle" class="cta-btn">立即感應當前氣場 ☯</a>
+</header>
+
+<div class="container">
+    
+    <!-- 🟢 強化版：抽籤互動區塊 -->
+    <section id="oracle" class="section">
+        <div class="oracle-card">
+            <!-- 🔴 後天八卦 SVG 圖騰 (大幅優化渲染) -->
+            <svg class="bagua-bg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="0.3"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.2" stroke-dasharray="1,2"/>
+                <!-- 後天八卦方位 -->
+                <text x="50" y="10" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">離</text>
+                <text x="50" y="96" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">坎</text>
+                <text x="8" y="53" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">震</text>
+                <text x="92" y="53" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">兌</text>
+                <text x="20" y="24" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">巽</text>
+                <text x="80" y="24" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">坤</text>
+                <text x="20" y="82" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">艮</text>
+                <text x="80" y="82" font-size="7" text-anchor="middle" fill="currentColor" font-weight="bold">乾</text>
+                <!-- 太極示意 -->
+                <path d="M50 38 A 6 6 0 0 0 50 50 A 6 6 0 0 1 50 62" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="0.3"/>
+            </svg>
+
+            <div class="oracle-content">
+                <h2 style="color: var(--accent-gold); margin-bottom: 12px; font-size: 2.5rem; letter-spacing: 5px;">☯ 天選感應壇 ☯</h2>
+                <p style="opacity: 0.9; margin-bottom: 20px; font-size: 1.2rem;">請閉目靜心三秒，誠心感應，領取當前的能量轉運指引。</p>
+                <div id="stick-box"><button class="cta-btn" onclick="draw()">啟動能量感應 🧧</button></div>
+                
+                <div id="result-display">
+                    <h3 id="res-title" style="color: var(--accent-gold); font-size: 2.2rem; margin-bottom: 15px;"></h3>
+                    <p id="res-desc" style="font-size: 1.2rem; margin: 20px 0;"></p>
+                    <div style="background: rgba(153, 27, 27, 0.15); padding: 30px; border: 1px solid var(--dao-red); border-radius: 8px; text-align: left; margin-bottom: 25px;">
+                        <strong style="color: var(--accent-gold); font-size: 1.1rem;">💡 轉運建議：</strong><br>
+                        <span id="res-advice" style="line-height: 1.8;"></span>
+                    </div>
+                    <a href="https://line.me/R/ti/p/@714ktgtr" class="cta-btn" style="background:#06c755; color:#fff; border-radius: 50px; margin-top: 0;">預約導師進行深度解析 💬</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 後續區塊內容保持不變 -->
+    <section class="section" id="dao-basics">
+        <div class="section-title">
+            <h2>📜 道法自然・天選基石</h2>
+            <p>理解宇宙能量流轉的根本法規，是轉運的第一步。</p>
+        </div>
+        <div class="dao-list">
+            <div class="dao-item">
+                <div class="dao-num">☯️（一）</div>
+                <div class="dao-body">
+                    <h4>核心思想</h4>
+                    <p>尊崇「道」，主張道法自然。將個人氣場重新校準回自然的律動中。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（二）</div>
+                <div class="dao-body">
+                    <h4>陰陽與五行</h4>
+                    <p>修正失衡的五行能量，恢復磁場和諧。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（三）</div>
+                <div class="dao-body">
+                    <h4>神明信仰體系</h4>
+                    <p>以三清為尊，涵蓋財神、雷祖等加持。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（四）</div>
+                <div class="dao-body">
+                    <h4>法術與科儀</h4>
+                    <p>透過祭改、符咒清理能量，化解霉運與煞氣。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（五）</div>
+                <div class="dao-body">
+                    <h4>修行與養生</h4>
+                    <p>內修元神、外修福德。長效守住轉運成果。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（六）</div>
+                <div class="dao-body">
+                    <h4>經典系統</h4>
+                    <p>以《道德經》為綱領，將古老智慧轉化為現代方針。</p>
+                </div>
+            </div>
+            <div class="dao-item">
+                <div class="dao-num">☯️（七）</div>
+                <div class="dao-body">
+                    <h4>道教三大面向</h4>
+                    <p>整合宗教信仰、哲學思想與文化體系。徹底逆轉人生殘局。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-title">
+            <h2>📊 轉運處方對照</h2>
+            <p>根據當前能量狀態，選擇最合適的優化方案</p>
+        </div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>對應現狀</th>
+                    <th>服務項目</th>
+                    <th>能量投資</th>
+                    <th>能量轉化目標</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>面臨重要決策</td><td><strong>能量諮詢</strong></td><td style="color: var(--accent-gold); font-weight: bold;">NT$ 1,200</td><td>解析因果，校準人生盲點。</td></tr>
+                <tr><td>財運不振 / 事業突破</td><td><strong>五行補運</strong></td><td style="color: var(--accent-gold); font-weight: bold;">NT$ 2,400</td><td>強化底氣，加速機遇顯化。</td></tr>
+                <tr><td>連年不順 / 負能受困</td><td><strong>祭改科儀</strong></td><td style="color: var(--accent-gold); font-weight: bold;">NT$ 3,600</td><td>深層清淤，徹底拔除阻礙。</td></tr>
+            </tbody>
+        </table>
+        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">
+            * 以上均包含導師一對一解析，並根據個人八字量身定制專屬方案。
+        </p>
+    </section>
+</div>
+
+<footer>
+    © 2026 天選新局｜量化能量重整系統<br>
+    📍 彰化縣鹿港鎮中正路588號 | 📞 (04) 7771678<br>
+    💎 循天道、明五行、開新局 💎
+</footer>
+
+<script>
+    const sticks = [
+        { title: "【大吉・乾坤翻轉】", desc: "元神光彩，正處於能量共振高峰。", advice: "目前天時地利皆備。適合進行「能量增幅」，將好運定錨在財庫中。🚀" },
+        { title: "【中吉・守正待時】", desc: "磁場漸穩，但仍有微小煞氣干擾。", advice: "適合進行細部「診斷」。透過八字方位校準，可找出隱藏盲點。🤝" },
+        { title: "【小吉・清淤轉運】", desc: "陰霧漸散，陽光初現。", advice: "此時最宜進行「祭改」。將積壓負能歸零，為迎接好運騰出空間。📈" }
+    ];
+
+    function draw() {
+        const btn = document.querySelector('#stick-box button');
+        const box = document.getElementById('stick-box');
+        btn.innerText = "能量感應中...";
+        box.classList.add('shaking');
+        setTimeout(() => {
+            box.style.display = 'none';
+            const res = sticks[Math.floor(Math.random() * sticks.length)];
+            document.getElementById('res-title').innerText = res.title;
+            document.getElementById('res-desc').innerText = res.desc;
+            document.getElementById('res-advice').innerText = res.advice;
+            document.getElementById('result-display').style.display = 'block';
+            document.getElementById('result-display').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
